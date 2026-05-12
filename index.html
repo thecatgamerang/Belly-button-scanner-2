@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Belly Button Scanner</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- Camera feed -->
+    <video id="camera" autoplay muted playsinline></video>
+
+    <!-- AR canvas overlay -->
+    <canvas id="ar-overlay"></canvas>
+
+    <!-- HUD layer -->
+    <div id="hud">
+
+      <!-- Top bar -->
+      <div id="top-bar">
+        <span id="title-text">BELLY SCAN v1.0</span>
+        <span id="status-dot"></span>
+      </div>
+
+      <!-- Loading state -->
+      <div id="state-loading" class="state-panel">
+        <div class="spinner"></div>
+        <p>Initializing scanner…</p>
+      </div>
+
+      <!-- Detecting state -->
+      <div id="state-detecting" class="state-panel hidden">
+        <div id="shirt-instruction">
+          <div class="shirt-icon">👕</div>
+          <p class="instruction-text">Lift your shirt to expose<br>your entire belly!</p>
+          <p class="sub-text">Point camera at your torso</p>
+        </div>
+        <div id="scan-corners">
+          <span class="corner tl"></span>
+          <span class="corner tr"></span>
+          <span class="corner bl"></span>
+          <span class="corner br"></span>
+        </div>
+      </div>
+
+      <!-- Scanning state -->
+      <div id="state-scanning" class="state-panel hidden">
+        <div id="scan-hud-text">
+          <span id="scan-label">ANALYZING NAVEL…</span>
+          <span id="scan-percent">0%</span>
+        </div>
+        <div id="scan-data-lines">
+          <div class="data-line"><span class="dl-label">DEPTH</span><span class="dl-value" id="dl-depth">--</span></div>
+          <div class="data-line"><span class="dl-label">TOPOLOGY</span><span class="dl-value" id="dl-topo">--</span></div>
+          <div class="data-line"><span class="dl-label">CURVATURE</span><span class="dl-value" id="dl-curve">--</span></div>
+        </div>
+      </div>
+
+      <!-- Result state -->
+      <div id="state-result" class="state-panel hidden">
+        <div id="result-card">
+          <div id="result-header">SCAN COMPLETE</div>
+          <div id="result-type-label">BELLY BUTTON TYPE</div>
+          <div id="result-type"></div>
+          <div id="result-desc"></div>
+          <div id="result-stats">
+            <div class="stat"><span class="stat-val" id="stat-confidence"></span><span class="stat-label">CONFIDENCE</span></div>
+            <div class="stat"><span class="stat-val" id="stat-rarity"></span><span class="stat-label">RARITY</span></div>
+          </div>
+          <button id="rescan-btn">RESCAN</button>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div id="bottom-bar">
+        <span id="coords-text">LAT: --  LON: --</span>
+        <span id="frame-counter">FPS: --</span>
+      </div>
+
+    </div><!-- /#hud -->
+
+  </div><!-- /#app -->
+
+  <!-- MediaPipe Pose -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5/pose.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
