@@ -365,6 +365,7 @@ class ScannerApp {
       },
       width: 640,
       height: 480,
+      facingMode: 'environment',
     });
     this._camera.start();
   }
